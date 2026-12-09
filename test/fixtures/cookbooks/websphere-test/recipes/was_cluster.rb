@@ -28,6 +28,7 @@ websphere_profile 'CustomProfile1 create/federate' do
   admin_user 'admin'
   admin_password 'admin'
   java_sdk '1.8_64'
+  dependent_service 'another_named_service'
   action [:create, :federate]
 end
 
