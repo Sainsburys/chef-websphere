@@ -105,5 +105,14 @@ describe 'websphere-test::was_cluster' do
         'TimeoutSec=300'
       )
     end
+
+    it 'uses the configured dependent service for node agent ordering and enablement' do
+      expect(chef_run).to render_file('/etc/systemd/system/CustomProfile1_node.service').with_content(
+        'Before=another_named_service.service'
+      )
+      expect(chef_run).to render_file('/etc/systemd/system/CustomProfile1_node.service').with_content(
+        'WantedBy=another_named_service.service'
+      )
+    end
   end
 end

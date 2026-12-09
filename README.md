@@ -147,6 +147,7 @@ end
 * `attributes`, [Hash, nil], default: nil, These are custom attributes for the server when using the appserver type profile, such as monitoringPolicy. They are only set when the node is federated.
 * `manage_user`, [TrueClass, FalseClass], default: true. Should the resource create the user for you. Set to false if you have created the run_user previously in your recipe, outside of this resource.
 * `manage_service`, [TrueClass, FalseClass], default: true. Should the resource create the init service for you. Set to false if you have created the service previously in your recipe, outside of this resource.
+* `dependent_service`, [String, nil], default: `profile_name`, systemd service ordered after the node agent. Set this when the profile name differs from the service name.
 * `sensitive_exec`, [TrueClass, FalseClass], default: true # set to false for debug purposes to show stdout in chef logs.
 * `timeout`, [Integer, nil], default: nil, The timeout (in seconds) used for starting the node
 * `dmgr_svc_timeout`, [Integer, nil], default: 300, The timeout (in seconds) used for starting the Systemd Deployment Manager service

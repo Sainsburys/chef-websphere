@@ -1,7 +1,7 @@
 #
 # Cookbook:: websphere
 # Resource:: websphere_profile
-# Copyright:: 2015-2022 J Sainsburys
+# Copyright:: 2015-2026 J Sainsburys
 # License:: Apache License, Version 2.0
 
 require_relative 'websphere_dmgr'
@@ -18,6 +18,7 @@ module WebsphereCookbook
     property :server_name, [String, nil]
     property :manage_user, [true, false], default: true
     property :manage_service, [true, false], default: true
+    property :dependent_service, [String, nil], default: lazy { profile_name }
 
     # creates a new profile or augments/updates if profile exists.
     action :create do
@@ -52,7 +53,7 @@ module WebsphereCookbook
         add_node("#{new_resource.profile_path}/bin")
         create_service_account(new_resource.run_user, new_resource.run_group) unless new_resource.run_user == 'root' || new_resource.manage_user == false
         if new_resource.manage_service == true
-          enable_as_service(new_resource.profile_name + '_node', 'nodeagent', new_resource.profile_path, new_resource.run_user, new_resource.profile_name + '.service')
+          enable_as_service(new_resource.profile_name + '_node', 'nodeagent', new_resource.profile_path, new_resource.run_user, "#{new_resource.dependent_service}.service")
           # the addNode command will start a node agent process which upsets systemd
           if node['init_package'] == 'systemd'
             stop_args = check_admin_args(new_resource.admin_user, new_resource.admin_password)
@@ -122,7 +123,7 @@ module WebsphereCookbook
       if profile_exists?(new_resource.profile_name) && federated
         create_service_account(new_resource.run_user, new_resource.run_group) unless new_resource.run_user == 'root' || new_resource.manage_user == false
         if new_resource.manage_service == true
-          enable_as_service(new_resource.profile_name + '_node', 'nodeagent', new_resource.profile_path, new_resource.run_user, new_resource.profile_name + '.service')
+          enable_as_service(new_resource.profile_name + '_node', 'nodeagent', new_resource.profile_path, new_resource.run_user, "#{new_resource.dependent_service}.service")
           # the addNode command will start a node agent process which upsets systemd
           if node['init_package'] == 'systemd'
             stop_args = check_admin_args(new_resource.admin_user, new_resource.admin_password)
